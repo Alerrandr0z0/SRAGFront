@@ -699,3 +699,58 @@ export function getAntiviralDelayByAge(filters: SragFilters): Promise<AntiviralD
     buildAnalyticsUrl('/analytics/antiviral_delay_by_age', filters),
   );
 }
+
+// --- Previsão semanal de casos ---
+
+export interface ForecastHorizonScore {
+  horizon: number;
+  mae: number;
+  wape: number;
+  skill: number;
+}
+
+export interface ForecastModelScore {
+  model: string;
+  label: string;
+  mae: number;
+  rmse: number;
+  /** Erro absoluto total / casos totais, em %. */
+  wape: number;
+  /** Ganho do MAE sobre "repetir a última semana", em %. */
+  skill: number;
+  /** % dos casos reais dentro do intervalo de 80%. */
+  coverage: number | null;
+  by_horizon: ForecastHorizonScore[];
+}
+
+export interface ForecastWeek {
+  horizon: number;
+  week_start: string;
+  epi_year: number;
+  epi_week: number;
+  forecast: number;
+  low: number;
+  high: number;
+}
+
+export interface ForecastHistoryPoint {
+  week_start: string;
+  cases: number;
+}
+
+export interface ForecastResponse {
+  /** `computing` enquanto o backend valida os modelos em segundo plano. */
+  status: 'ready' | 'computing';
+  enough_history: boolean;
+  min_weeks: number;
+  history_weeks: number;
+  last_week?: string;
+  validated_points?: number;
+  models: ForecastModelScore[];
+  forecast: { model: string | null; label?: string; weeks: ForecastWeek[] };
+  history: ForecastHistoryPoint[];
+}
+
+export function getForecast(filters: SragFilters): Promise<ForecastResponse> {
+  return getApiData<ForecastResponse>(buildAnalyticsUrl('/analytics/forecast', filters));
+}

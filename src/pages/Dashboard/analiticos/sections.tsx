@@ -3,6 +3,7 @@ import AnimalContactCard from './AnimalContactCard';
 import AntiviralByAgeCard from './AntiviralByAgeCard';
 import AntiviralCard from './AntiviralCard';
 import EndemicChannelCard from './EndemicChannelCard';
+import ForecastCard from './ForecastCard';
 import FatalProfileCard from './FatalProfileCard';
 import CovidImmunizationCard from './CovidImmunizationCard';
 import DiagnosticLethalityCard from './DiagnosticLethalityCard';
@@ -76,6 +77,7 @@ export function SectionContent({ id, filters }: { id: SectionId; filters: SragFi
       return (
         <>
           <EndemicChannelCard filters={filters} />
+          <ForecastCard filters={filters} />
           <DiagnosticMethodsCard filters={filters} />
           <DiagnosticLethalityCard filters={filters} />
           <NosocomialCard filters={filters} />
